@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 220 40% 6%;
+    --foreground: 180 100% 90%;
+
+    --card: 220 35% 8%;
+    --card-foreground: 180 100% 90%;
+
+    --popover: 220 35% 8%;
+    --popover-foreground: 180 100% 90%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 220 40% 6%;
+
+    --secondary: 45 100% 51%;
+    --secondary-foreground: 220 40% 6%;
+
+    --muted: 220 30% 15%;
+    --muted-foreground: 180 20% 60%;
+
+    --accent: 280 100% 70%;
+    --accent-foreground: 220 40% 6%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 30% 18%;
+    --input: 220 30% 18%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    --cyber-glow: 217 91% 60%;
+    --egyptian-gold: 45 100% 51%;
+    --neon-purple: 280 100% 70%;
+    --neon-cyan: 180 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground overflow-x-hidden;
+  }
+}
+
+@layer utilities {
+  .glow {
+    text-shadow: 0 0 10px hsl(var(--cyber-glow)), 0 0 20px hsl(var(--cyber-glow));
+  }
+  
+  .glow-gold {
+    text-shadow: 0 0 10px hsl(var(--egyptian-gold)), 0 0 20px hsl(var(--egyptian-gold));
+  }
+  
+  .cyber-border {
+    border: 1px solid hsl(var(--cyber-glow));
+    box-shadow: 0 0 10px hsl(var(--cyber-glow) / 0.3);
+  }
+  
+  .floating-symbols {
+    animation: float 20s infinite linear;
+  }
+  
+  @keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); }
+    100% { transform: translateY(-100vh) rotate(360deg); }
+  }
+  
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 5px hsl(var(--cyber-glow)), 0 0 10px hsl(var(--cyber-glow)); }
+    50% { box-shadow: 0 0 20px hsl(var(--cyber-glow)), 0 0 30px hsl(var(--cyber-glow)); }
+  }
+  
+  @keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+  
+  .typing-effect {
+    overflow: hidden;
+    white-space: nowrap;
+    animation: typing 3s steps(40, end);
+  }
+}
